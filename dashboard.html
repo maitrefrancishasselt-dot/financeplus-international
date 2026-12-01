@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon tableau de bord | FINANCE PLUS INTERNATIONAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Poppins, sans-serif; background: #f3f6fa; color: #18304d; }
+        header { background: #0c2b50; color: white; padding: 22px 6%; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+        header strong { font-size: 17px; }
+        button { cursor: pointer; border: 0; border-radius: 8px; padding: 11px 18px; font-weight: 600; }
+        #logoutButton { background: #c69a42; color: white; }
+        main { max-width: 1000px; margin: 35px auto; padding: 0 20px; }
+        .panel { background: white; padding: 25px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 5px 20px #17375e0c; }
+        h1 { font-size: 25px; }
+        h2 { font-size: 19px; }
+        label { display: block; margin: 14px 0 6px; font-size: 14px; }
+        input, textarea, select { width: 100%; padding: 12px; border: 1px solid #ccd5e0; border-radius: 8px; font: inherit; }
+        textarea { min-height: 90px; resize: vertical; }
+        .submit { margin-top: 18px; background: #c69a42; color: white; }
+        .application-card { border: 1px solid #e0e7ef; border-radius: 10px; padding: 16px; margin-top: 12px; }
+        .application-card h3 { margin: 0; color: #123e70; }
+        #dashboardMessage { font-size: 14px; }
+        a { color: #123e70; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>FINANCE PLUS INTERNATIONAL</strong>
+        <button id="logoutButton">Déconnexion</button>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h1>Bienvenue, <span id="clientName">Client</span></h1>
+            <p>Votre espace personnel de financement.</p>
+            <p>Adresse e-mail : <strong id="clientEmail"></strong></p>
+        </section>
+
+        <section class="panel">
+            <h2>Nouvelle demande de financement</h2>
+            <form id="applicationForm">
+                <label for="amount">Montant souhaité (€)</label>
+                <input id="amount" type="number" min="2000" max="800000" required>
+
+                <label for="duration">Durée souhaitée (mois)</label>
+                <input id="duration" type="number" min="12" max="240" required>
+
+                <label for="income">Revenu mensuel (€)</label>
+                <input id="income" type="number" min="0" step="0.01">
+
+                <label for="purpose">Objet du financement</label>
+                <textarea id="purpose" required maxlength="1000" placeholder="Expliquez brièvement votre projet"></textarea>
+
+                <button class="submit" type="submit">Envoyer ma demande</button>
+            </form>
+            <p id="dashboardMessage" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Mes demandes de financement</h2>
+            <div id="applicationList">Chargement...</div>
+        </section>
+
+        <p><a href="index.html">Retour au site principal</a></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
